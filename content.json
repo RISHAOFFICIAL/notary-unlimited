@@ -1,0 +1,69 @@
+{
+  "additional": {
+    "facility_visit_starting": "$65",
+    "printing_per_page": "$0.25",
+    "wait_time_per_15_min": "$15",
+    "witness_per_witness": "$25"
+  },
+  "after_hours": {
+    "after_8pm": "$20",
+    "before_8am": "$20",
+    "same_day_emergency": "$25"
+  },
+  "apostille_per_document": "$125",
+  "certified_copy_per_document": "$10",
+  "contact": {
+    "email": "notaryunlimitedmi@gmail.com",
+    "phone_display": "313-437-2910",
+    "phone_tel": "+13134372910"
+  },
+  "notarization_per_signature": "$10",
+  "payment_methods": [
+    "Cash",
+    "Venmo",
+    "Cash App",
+    "Zelle",
+    "Apple Pay"
+  ],
+  "services": [
+    {
+      "id": "mobile-notary",
+      "name": "Mobile Notary",
+      "price": "$10 per signature · Travel from $25"
+    },
+    {
+      "id": "online-notary",
+      "name": "Online Notary",
+      "price": "Call for pricing"
+    },
+    {
+      "id": "loan-signing",
+      "name": "Loan Signing Agent",
+      "price": "Call for pricing"
+    },
+    {
+      "id": "document-prep",
+      "name": "Document Prep",
+      "price": "Call for pricing"
+    },
+    {
+      "id": "apostille",
+      "name": "Apostille Services",
+      "price": "From $125 per document"
+    },
+    {
+      "id": "spanish-translation",
+      "name": "Spanish Translation",
+      "price": "From $75 per page · Packages from $200"
+    }
+  ],
+  "translation_packages_from": "$200",
+  "translation_per_page": "$75",
+  "travel": {
+    "detroit": "$25",
+    "miles_16_to_30": "$50",
+    "miles_31_to_50": "$65",
+    "miles_50_or_more": "$85",
+    "within_15_miles": "$35"
+  }
+}

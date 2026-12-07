@@ -397,7 +397,7 @@
           <p class="service-num">01</p>
           <h3>Mobile Notary</h3>
           <p>We travel to you for acknowledgments, jurats, oaths and affirmations, certified copies, and more. No office visit, no waiting room, no rushing across town.</p>
-          <p class="service-price">$10 per signature &middot; Travel from $25</p>
+          <p class="service-price" data-service="mobile-notary">$10 per signature &middot; Travel from $25</p>
         </div>
       </article>
       <article class="service-card">
@@ -406,7 +406,7 @@
           <p class="service-num">02</p>
           <h3>Online Notary</h3>
           <p>Meet by secure video from anywhere. Sign and notarize online, no travel needed, on your schedule.</p>
-          <p class="service-price">Call for pricing</p>
+          <p class="service-price" data-service="online-notary">Call for pricing</p>
         </div>
       </article>
       <article class="service-card">
@@ -415,7 +415,7 @@
           <p class="service-num">03</p>
           <h3>Loan Signing Agent</h3>
           <p>Refinances, purchases, and full loan packages guided page by page, so nothing gets missed at the signing table.</p>
-          <p class="service-price">Call for pricing</p>
+          <p class="service-price" data-service="loan-signing">Call for pricing</p>
         </div>
       </article>
       <article class="service-card">
@@ -424,7 +424,7 @@
           <p class="service-num">04</p>
           <h3>Document Prep</h3>
           <p>Help getting your documents ready to sign, organized and in order before your appointment, so signing day goes smoothly.</p>
-          <p class="service-price">Call for pricing</p>
+          <p class="service-price" data-service="document-prep">Call for pricing</p>
         </div>
       </article>
       <article class="service-card">
@@ -432,7 +432,7 @@
           <p class="service-num">05</p>
           <h3>Apostille Services</h3>
           <p>Documents authenticated for international use: birth and marriage certificates, diplomas, powers of attorney, and more. Rush and same day processing available.</p>
-          <p class="service-price">From $125 per document</p>
+          <p class="service-price" data-service="apostille">From $125 per document</p>
         </div>
       </article>
       <article class="service-card">
@@ -440,7 +440,7 @@
           <p class="service-num">06</p>
           <h3>Spanish Translation</h3>
           <p>Spanish to English translation for Mexican documents, including certified translation for immigration and court use. Full translation, notarization, and apostille packages available.</p>
-          <p class="service-price">From $75 per page &middot; Packages from $200</p>
+          <p class="service-price" data-service="spanish-translation">From $75 per page &middot; Packages from $200</p>
         </div>
       </article>
     </div>
@@ -590,13 +590,13 @@
           <span class="area-chip">And surrounding communities</span>
         </div>
         <h3 style="margin-top:24px;">Mobile travel fees</h3>
-        <p><strong>Detroit, within city limits:</strong> $25 travel fee.<br>
-        <strong>Metro Detroit, within 15 miles of Detroit:</strong> $35 travel fee. Cities include Dearborn, Southfield, Warren, Oak Park, Redford, Highland Park, and Hamtramck.<br>
-        <strong>Extended Metro Detroit, 16 to 30 miles:</strong> $50 travel fee. Cities include Novi, Livonia, Farmington Hills, Troy, Sterling Heights, West Bloomfield, and Royal Oak.<br>
-        <strong>Long distance, 31 to 50 miles:</strong> $65 travel fee.<br>
-        <strong>50 miles or more:</strong> starting at $85, quote provided.</p>
-        <p><strong>After hours and emergency service:</strong> add $20 before 8:00 AM, add $20 after 8:00 PM, add $25 for same day emergency service.</p>
-        <p><strong>Additional services:</strong> printing documents $0.25 per page, witness provided if needed $25 per witness, wait time beyond 15 minutes $15 per 15 minutes, hospital, nursing home, or jail visits starting at $65.</p>
+        <p><strong>Detroit, within city limits:</strong> <span data-travel="detroit">$25</span> travel fee.<br>
+        <strong>Metro Detroit, within 15 miles of Detroit:</strong> <span data-travel="within_15_miles">$35</span> travel fee. Cities include Dearborn, Southfield, Warren, Oak Park, Redford, Highland Park, and Hamtramck.<br>
+        <strong>Extended Metro Detroit, 16 to 30 miles:</strong> <span data-travel="miles_16_to_30">$50</span> travel fee. Cities include Novi, Livonia, Farmington Hills, Troy, Sterling Heights, West Bloomfield, and Royal Oak.<br>
+        <strong>Long distance, 31 to 50 miles:</strong> <span data-travel="miles_31_to_50">$65</span> travel fee.<br>
+        <strong>50 miles or more:</strong> starting at <span data-travel="miles_50_or_more">$85</span>, quote provided.</p>
+        <p><strong>After hours and emergency service:</strong> add <span data-after-hours="before_8am">$20</span> before 8:00 AM, add <span data-after-hours="after_8pm">$20</span> after 8:00 PM, add <span data-after-hours="same_day_emergency">$25</span> for same day emergency service.</p>
+        <p><strong>Additional services:</strong> printing documents <span data-additional="printing_per_page">$0.25</span> per page, witness provided if needed <span data-additional="witness_per_witness">$25</span> per witness, wait time beyond 15 minutes <span data-additional="wait_time_per_15_min">$15</span> per 15 minutes, hospital, nursing home, or jail visits starting at <span data-additional="facility_visit_starting">$65</span>.</p>
       </div>
     </div>
   </div>
@@ -668,7 +668,7 @@
       </details>
       <details class="faq-item">
         <summary>How much does it cost?</summary>
-        <p class="faq-answer">Notarizations are $10 per signature for acknowledgments, jurats, and oaths or affirmations, and certified copies are $10 per document if permitted. Mobile travel is $25 in Detroit, $35 within 15 miles, $50 for Extended Metro Detroit including Novi, Troy, Livonia, Farmington Hills, Sterling Heights, West Bloomfield, and Royal Oak, $65 for 31 to 50 miles, and starting at $85 for 50 miles or more. After hours service adds $20 before 8:00 AM or after 8:00 PM, and same day emergency service adds $25. Additional services: printing $0.25 per page, witness $25 per witness, wait time beyond 15 minutes $15 per 15 minutes, and hospital, nursing home, or jail visits starting at $65. Apostille processing starts at $125 per document, and Spanish translation starts at $75 per page. We accept Cash, Venmo, Cash App, Zelle, and Apple Pay. Call <a href="tel:+13134372910">313-437-2910</a> for a quote for your specific signing.</p>
+        <p class="faq-answer" id="faq-cost-answer">Notarizations are $10 per signature for acknowledgments, jurats, and oaths or affirmations, and certified copies are $10 per document if permitted. Mobile travel is $25 in Detroit, $35 within 15 miles, $50 for Extended Metro Detroit including Novi, Troy, Livonia, Farmington Hills, Sterling Heights, West Bloomfield, and Royal Oak, $65 for 31 to 50 miles, and starting at $85 for 50 miles or more. After hours service adds $20 before 8:00 AM or after 8:00 PM, and same day emergency service adds $25. Additional services: printing $0.25 per page, witness $25 per witness, wait time beyond 15 minutes $15 per 15 minutes, and hospital, nursing home, or jail visits starting at $65. Apostille processing starts at $125 per document, and Spanish translation starts at $75 per page. We accept Cash, Venmo, Cash App, Zelle, and Apple Pay. Call <a href="tel:+13134372910">313-437-2910</a> for a quote for your specific signing.</p>
       </details>
     </div>
   </div>
@@ -703,9 +703,10 @@
   <div class="wrap">
     <span class="brand-name">Notary Unlimited LLC</span>
     <p>Mobile Notary · Online Notary · Loan Signing Agent · Document Prep</p>
-    <p>Detroit, Michigan · 313-437-2910 · notaryunlimitedmi@gmail.com</p>
+    <p id="footer-contact">Detroit, Michigan · 313-437-2910 · notaryunlimitedmi@gmail.com</p>
     <p>Copyright &copy; 2026 Notary Unlimited LLC. All rights reserved.</p>
     <p class="built-by">Built by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a></p>
+    <p class="built-by"><a href="/admin/">Site Admin</a></p>
   </div>
 </footer>
 
@@ -764,6 +765,74 @@
     car.addEventListener('scroll', sync, { passive: true });
     sync();
   });
+</script>
+
+
+<script>
+  // Load prices and contact details from content.json so the service cards,
+  // travel fees, and FAQ always agree. The text already on the page is the
+  // fallback and stays visible if this file cannot load.
+  (function () {
+    function esc(t) {
+      return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    fetch('content.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('content.json not found'); return r.json(); })
+      .then(function (c) {
+        if (c.services) {
+          c.services.forEach(function (svc) {
+            var el = document.querySelector('[data-service="' + svc.id + '"]');
+            if (el) el.textContent = svc.price;
+          });
+        }
+        if (c.travel) {
+          Object.keys(c.travel).forEach(function (k) {
+            var el = document.querySelector('[data-travel="' + k + '"]');
+            if (el) el.textContent = c.travel[k];
+          });
+        }
+        if (c.after_hours) {
+          Object.keys(c.after_hours).forEach(function (k) {
+            var el = document.querySelector('[data-after-hours="' + k + '"]');
+            if (el) el.textContent = c.after_hours[k];
+          });
+        }
+        if (c.additional) {
+          Object.keys(c.additional).forEach(function (k) {
+            var el = document.querySelector('[data-additional="' + k + '"]');
+            if (el) el.textContent = c.additional[k];
+          });
+        }
+        if (c.contact) {
+          var phone = c.contact.phone_display, tel = c.contact.phone_tel, email = c.contact.email;
+          document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+            a.setAttribute('href', 'tel:' + tel);
+            if (a.textContent.indexOf('313-437-2910') !== -1) a.textContent = a.textContent.replace(/313-437-2910/g, phone);
+          });
+          document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+            var href = a.getAttribute('href');
+            var q = href.indexOf('?') !== -1 ? href.slice(href.indexOf('?')) : '';
+            a.setAttribute('href', 'mailto:' + email + q);
+            if (a.textContent.indexOf('notaryunlimitedmi@gmail.com') !== -1) a.textContent = a.textContent.replace(/notaryunlimitedmi@gmail.com/g, email);
+          });
+          var fc = document.getElementById('footer-contact');
+          if (fc) fc.textContent = 'Detroit, Michigan \u00b7 ' + phone + ' \u00b7 ' + email;
+        }
+        var faq = document.getElementById('faq-cost-answer');
+        if (faq && c.travel && c.after_hours && c.additional) {
+          var ah = (c.after_hours.before_8am === c.after_hours.after_8pm)
+            ? 'After hours service adds ' + c.after_hours.before_8am + ' before 8:00 AM or after 8:00 PM, and same day emergency service adds ' + c.after_hours.same_day_emergency + '.'
+            : 'After hours service adds ' + c.after_hours.before_8am + ' before 8:00 AM and ' + c.after_hours.after_8pm + ' after 8:00 PM, and same day emergency service adds ' + c.after_hours.same_day_emergency + '.';
+          var methods = (c.payment_methods || []).join(', ');
+          faq.innerHTML = 'Notarizations are ' + esc(c.notarization_per_signature) + ' per signature for acknowledgments, jurats, and oaths or affirmations, and certified copies are ' + esc(c.certified_copy_per_document) + ' per document if permitted. '
+            + 'Mobile travel is ' + esc(c.travel.detroit) + ' in Detroit, ' + esc(c.travel.within_15_miles) + ' within 15 miles, ' + esc(c.travel.miles_16_to_30) + ' for Extended Metro Detroit including Novi, Troy, Livonia, Farmington Hills, Sterling Heights, West Bloomfield, and Royal Oak, ' + esc(c.travel.miles_31_to_50) + ' for 31 to 50 miles, and starting at ' + esc(c.travel.miles_50_or_more) + ' for 50 miles or more. '
+            + ah + ' Additional services: printing ' + esc(c.additional.printing_per_page) + ' per page, witness ' + esc(c.additional.witness_per_witness) + ' per witness, wait time beyond 15 minutes ' + esc(c.additional.wait_time_per_15_min) + ' per 15 minutes, and hospital, nursing home, or jail visits starting at ' + esc(c.additional.facility_visit_starting) + '. '
+            + 'Apostille processing starts at ' + esc(c.apostille_per_document) + ' per document, and Spanish translation starts at ' + esc(c.translation_per_page) + ' per page. '
+            + 'We accept ' + esc(methods) + '. Call <a href="tel:' + esc(c.contact.phone_tel) + '">' + esc(c.contact.phone_display) + '</a> for a quote for your specific signing.';
+        }
+      })
+      .catch(function () { /* keep the hardcoded fallback text */ });
+  })();
 </script>
 
 </body>

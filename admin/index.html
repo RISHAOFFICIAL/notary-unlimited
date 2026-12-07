@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Site Admin | Notary Unlimited LLC</title>
+<style>
+  :root { --ivory:#f7f5ff; --ink:#1e1b3a; --ink-soft:#4c4870; --violet:#7c3aed; --blue:#2563eb; --gold:#f5b301; --line:#ddd3f5; --card:#ffffff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--ivory); color:var(--ink); line-height:1.55; padding:0 16px 60px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header { text-align:center; padding:36px 0 10px; }
+  header h1 { font-family: Georgia, serif; font-size:32px; }
+  header p { color:var(--ink-soft); margin-top:6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-top:18px; }
+  .card h2 { font-family: Georgia, serif; font-size:21px; margin-bottom:6px; border-top:4px solid var(--violet); padding-top:12px; }
+  .card h2:first-child { border-top:none; padding-top:0; }
+  .hint { color:var(--ink-soft); font-size:14.5px; margin-bottom:14px; }
+  label { display:block; font-weight:700; font-size:14px; margin:14px 0 5px; }
+  input[type=text], input[type=password], input[type=email], input[type=tel] { width:100%; padding:12px; font-size:16px; border:1px solid var(--line); border-radius:10px; }
+  input:focus { outline:2px solid var(--violet); outline-offset:1px; }
+  .btn { display:inline-block; border:none; cursor:pointer; font-weight:800; font-size:16px; padding:13px 24px; border-radius:999px; margin-top:16px; }
+  .btn-primary { background:var(--blue); color:#fff; }
+  .btn-secondary { background:#fff; color:var(--ink); border:2px solid var(--ink); margin-left:8px; }
+  .btn-gold { background:var(--gold); color:#1e1b3a; }
+  #status { margin-top:16px; padding:14px 16px; border-radius:12px; font-weight:700; display:none; }
+  #status.ok { display:block; background:#e6f7f0; color:#0a7d5c; }
+  #status.err { display:block; background:#fdecec; color:#b3261e; }
+  #status.busy { display:block; background:#efe9ff; color:var(--violet); }
+  .note { background:#fff8e1; border:1px solid var(--gold); border-radius:12px; padding:14px 16px; margin-top:18px; font-size:14.5px; }
+  a { color:var(--violet); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+  @media (max-width:600px) { .row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Site Admin</h1>
+    <p>Notary Unlimited LLC. Change a price here and it updates on the live site.</p>
+    <p><a href="/">Back to the website</a></p>
+  </header>
+
+  <div class="card">
+    <h2>Step 1: Your access token</h2>
+    <p class="hint">Paste your GitHub access token once. It is saved only in this browser, on this device. It is never sent anywhere except GitHub when you press Save, and it is never stored on the website.</p>
+    <label for="token">GitHub access token</label>
+    <input type="password" id="token" autocomplete="off" placeholder="Paste your token here">
+    <br>
+    <button class="btn btn-primary" id="save-token" type="button">Save token in this browser</button>
+    <button class="btn btn-secondary" id="clear-token" type="button">Remove token</button>
+    <p class="hint" id="token-state" style="margin-top:10px;">No token saved in this browser yet.</p>
+  </div>
+
+  <div class="card">
+    <h2>Step 2: Contact details</h2>
+    <label for="f-phone-display">Phone number shown on the site</label>
+    <input type="tel" id="f-phone-display" data-path="contact.phone_display">
+    <label for="f-phone-tel">Phone number for the call link (with country code)</label>
+    <input type="tel" id="f-phone-tel" data-path="contact.phone_tel">
+    <label for="f-email">Email address</label>
+    <input type="email" id="f-email" data-path="contact.email">
+  </div>
+
+  <div class="card">
+    <h2>Service prices</h2>
+    <p class="hint">These are the price lines under each service on the home page. Type "Call for pricing" if a service has no set price.</p>
+    <div id="service-fields"></div>
+  </div>
+
+  <div class="card">
+    <h2>Travel fees</h2>
+    <div class="row">
+      <div><label for="f-travel-detroit">Detroit, within city limits</label><input type="text" id="f-travel-detroit" data-path="travel.detroit"></div>
+      <div><label for="f-travel-15">Metro Detroit, within 15 miles</label><input type="text" id="f-travel-15" data-path="travel.within_15_miles"></div>
+      <div><label for="f-travel-1630">Extended Metro Detroit, 16 to 30 miles</label><input type="text" id="f-travel-1630" data-path="travel.miles_16_to_30"></div>
+      <div><label for="f-travel-3150">Long distance, 31 to 50 miles</label><input type="text" id="f-travel-3150" data-path="travel.miles_31_to_50"></div>
+      <div><label for="f-travel-50">50 miles or more (starting at)</label><input type="text" id="f-travel-50" data-path="travel.miles_50_or_more"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>After hours and emergency</h2>
+    <div class="row">
+      <div><label for="f-ah-before">Before 8:00 AM</label><input type="text" id="f-ah-before" data-path="after_hours.before_8am"></div>
+      <div><label for="f-ah-after">After 8:00 PM</label><input type="text" id="f-ah-after" data-path="after_hours.after_8pm"></div>
+      <div><label for="f-ah-same">Same day emergency service</label><input type="text" id="f-ah-same" data-path="after_hours.same_day_emergency"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Other prices</h2>
+    <div class="row">
+      <div><label for="f-notary">Notarization, per signature</label><input type="text" id="f-notary" data-path="notarization_per_signature"></div>
+      <div><label for="f-cert">Certified copy, per document</label><input type="text" id="f-cert" data-path="certified_copy_per_document"></div>
+      <div><label for="f-apostille">Apostille, per document</label><input type="text" id="f-apostille" data-path="apostille_per_document"></div>
+      <div><label for="f-trans">Spanish translation, per page</label><input type="text" id="f-trans" data-path="translation_per_page"></div>
+      <div><label for="f-trans-pkg">Translation packages, from</label><input type="text" id="f-trans-pkg" data-path="translation_packages_from"></div>
+      <div><label for="f-print">Printing, per page</label><input type="text" id="f-print" data-path="additional.printing_per_page"></div>
+      <div><label for="f-witness">Witness, per witness</label><input type="text" id="f-witness" data-path="additional.witness_per_witness"></div>
+      <div><label for="f-wait">Wait time, per 15 minutes</label><input type="text" id="f-wait" data-path="additional.wait_time_per_15_min"></div>
+      <div><label for="f-facility">Hospital, nursing home, or jail visit (starting at)</label><input type="text" id="f-facility" data-path="additional.facility_visit_starting"></div>
+    </div>
+    <label for="f-payments">Payment methods (separated by commas)</label>
+    <input type="text" id="f-payments" data-path="payment_methods">
+  </div>
+
+  <div class="card">
+    <h2>Step 3: Save</h2>
+    <p class="hint">Saving writes your changes to the website files. The live site usually updates in about 1 minute. Refresh the home page to check.</p>
+    <button class="btn btn-gold" id="save-all" type="button">Save changes to the live site</button>
+    <button class="btn btn-secondary" id="download" type="button">Download JSON instead</button>
+    <p class="hint">No token? Press "Download JSON instead" and email the downloaded file to Risha. She can put it live for you.</p>
+    <div id="status" role="status"></div>
+  </div>
+
+  <div class="note">
+    <strong>Keep your token private.</strong> Never share it in chat, text, or email. If anyone else sees it, tell Risha right away so she can delete it and make a new one. See the setup guide for how Risha creates the token.
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/RISHAOFFICIAL/notary-unlimited/contents/content.json';
+  var KEY = 'nu_admin_token';
+  var statusEl = document.getElementById('status');
+  var content = null;
+  var sha = null;
+
+  function showStatus(msg, kind) {
+    statusEl.textContent = msg;
+    statusEl.className = kind || '';
+  }
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (o, k) { return o ? o[k] : undefined; }, obj);
+  }
+  function setPath(obj, path, value) {
+    var parts = path.split('.');
+    var o = obj;
+    for (var i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+    o[parts[parts.length - 1]] = value;
+  }
+  function fillForm() {
+    document.querySelectorAll('[data-path]').forEach(function (el) {
+      var v = getPath(content, el.getAttribute('data-path'));
+      el.value = Array.isArray(v) ? v.join(', ') : (v == null ? '' : v);
+    });
+    var box = document.getElementById('service-fields');
+    box.innerHTML = '';
+    content.services.forEach(function (svc, i) {
+      var label = document.createElement('label');
+      label.setAttribute('for', 'f-svc-' + i);
+      label.textContent = svc.name;
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.id = 'f-svc-' + i;
+      input.setAttribute('data-service-index', i);
+      input.value = svc.price;
+      box.appendChild(label);
+      box.appendChild(input);
+    });
+  }
+  function readForm() {
+    document.querySelectorAll('[data-path]').forEach(function (el) {
+      var path = el.getAttribute('data-path');
+      if (path === 'payment_methods') {
+        setPath(content, path, el.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean));
+      } else {
+        setPath(content, path, el.value.trim());
+      }
+    });
+    document.querySelectorAll('[data-service-index]').forEach(function (el) {
+      content.services[Number(el.getAttribute('data-service-index'))].price = el.value.trim();
+    });
+  }
+  function refreshTokenState() {
+    var has = !!localStorage.getItem(KEY);
+    document.getElementById('token-state').textContent = has
+      ? 'A token is saved in this browser. You do not need to paste it again on this device.'
+      : 'No token saved in this browser yet.';
+  }
+
+  fetch('../content.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('Could not load content.json'); return r.json(); })
+    .then(function (data) { content = data; fillForm(); })
+    .catch(function () { showStatus('Could not load the current prices. Check your connection and refresh the page.', 'err'); });
+
+  document.getElementById('save-token').addEventListener('click', function () {
+    var t = document.getElementById('token').value.trim();
+    if (!t) { showStatus('Paste your token first, then press Save token.', 'err'); return; }
+    localStorage.setItem(KEY, t);
+    document.getElementById('token').value = '';
+    refreshTokenState();
+    showStatus('Token saved in this browser only.', 'ok');
+  });
+  document.getElementById('clear-token').addEventListener('click', function () {
+    localStorage.removeItem(KEY);
+    refreshTokenState();
+    showStatus('Token removed from this browser.', 'ok');
+  });
+  refreshTokenState();
+
+  document.getElementById('download').addEventListener('click', function () {
+    if (!content) { showStatus('Prices have not loaded yet. Wait a moment and try again.', 'err'); return; }
+    readForm();
+    var blob = new Blob([JSON.stringify(content, null, 2) + '\n'], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'content.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showStatus('Downloaded content.json. Email it to Risha and she will put it live for you.', 'ok');
+  });
+
+  document.getElementById('save-all').addEventListener('click', function () {
+    var token = localStorage.getItem(KEY);
+    if (!token) { showStatus('No token saved yet. Paste your token in Step 1 first, or use Download JSON instead.', 'err'); return; }
+    if (!content) { showStatus('Prices have not loaded yet. Wait a moment and try again.', 'err'); return; }
+    showStatus('Saving. Please wait.', 'busy');
+    readForm();
+    var body = JSON.stringify(content, null, 2) + '\n';
+    var encoded = btoa(unescape(encodeURIComponent(body)));
+    fetch(API, { headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error('Could not read the current file from GitHub (status ' + r.status + '). Check the token and try again.'); return r.json(); })
+      .then(function (data) {
+        sha = data.sha;
+        return fetch(API, {
+          method: 'PUT',
+          headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'Update site content via admin', content: encoded, sha: sha, branch: 'main' })
+        });
+      })
+      .then(function (r) { if (!r.ok) throw new Error('GitHub did not accept the save (status ' + r.status + '). Check the token and try again.'); return r.json(); })
+      .then(function () { showStatus('Saved. The live site usually updates in about 1 minute. Refresh the home page to check.', 'ok'); })
+      .catch(function (e) { showStatus(e.message, 'err'); });
+  });
+})();
+</script>
+</body>
+</html>
