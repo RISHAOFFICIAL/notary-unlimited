@@ -51,7 +51,7 @@ She can still use the dashboard. Change the prices, then press "Download JSON in
 
 ## For Risha or a developer
 
-- Repo: RISHAOFFICIAL/notary-unlimited, branch main, GitHub Pages, domain notaryunlimitedmi.com.
+- Repo: RISHAOFFICIAL/notary-unlimited, branch master, GitHub Pages, domain notaryunlimitedmi.com.
 - content.json is the single source of truth. index.html loads it on page load and applies it to the service price lines, travel fees, after hours amounts, additional service amounts, and the FAQ cost answer. The text already in index.html is the fallback if the file cannot load.
-- admin/index.html saves by calling the GitHub REST API: GET then PUT /repos/RISHAOFFICIAL/notary-unlimited/contents/content.json on branch main. The token lives only in the browser localStorage key nu_admin_token. No token, password, or secret is stored in the repo.
+- admin/index.html saves by calling the GitHub REST API: GET then PUT /repos/RISHAOFFICIAL/notary-unlimited/contents/content.json on branch master. The token lives only in the browser localStorage key nu_admin_token. No token, password, or secret is stored in the repo.
 - The admin page has a noindex meta tag so search engines do not list it.

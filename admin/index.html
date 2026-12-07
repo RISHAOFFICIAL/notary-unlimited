@@ -229,7 +229,7 @@
         return fetch(API, {
           method: 'PUT',
           headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: 'Update site content via admin', content: encoded, sha: sha, branch: 'main' })
+          body: JSON.stringify({ message: 'Update site content via admin', content: encoded, sha: sha, branch: 'master' })
         });
       })
       .then(function (r) { if (!r.ok) throw new Error('GitHub did not accept the save (status ' + r.status + '). Check the token and try again.'); return r.json(); })
