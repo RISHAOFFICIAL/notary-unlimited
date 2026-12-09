@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self'">
 <title>Site Admin | Notary Unlimited LLC</title>
 <style>
   :root { --ivory:#f7f5ff; --ink:#1e1b3a; --ink-soft:#4c4870; --violet:#7c3aed; --blue:#2563eb; --gold:#f5b301; --line:#ddd3f5; --card:#ffffff; }
@@ -20,6 +22,7 @@
   label { display:block; font-weight:700; font-size:14px; margin:14px 0 5px; }
   input[type=text], input[type=password], input[type=email], input[type=tel] { width:100%; padding:12px; font-size:16px; border:1px solid var(--line); border-radius:10px; }
   input:focus { outline:2px solid var(--violet); outline-offset:1px; }
+  :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
   .btn { display:inline-block; border:none; cursor:pointer; font-weight:800; font-size:16px; padding:13px 24px; border-radius:999px; margin-top:16px; }
   .btn-primary { background:var(--blue); color:#fff; }
   .btn-secondary { background:#fff; color:var(--ink); border:2px solid var(--ink); margin-left:8px; }
@@ -112,7 +115,7 @@
     <button class="btn btn-gold" id="save-all" type="button">Save changes to the live site</button>
     <button class="btn btn-secondary" id="download" type="button">Download JSON instead</button>
     <p class="hint">No token? Press "Download JSON instead" and email the downloaded file to Risha. She can put it live for you.</p>
-    <div id="status" role="status"></div>
+    <div id="status" role="status" aria-live="polite"></div>
   </div>
 
   <div class="note">
